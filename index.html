@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatApp • Firebase</title>
+    <!-- Tailwind via CDN for simplicity -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      /* Soft gradient background + subtle grid */
+      :root {
+        --grid-color: rgba(255,255,255,.08);
+      }
+      body {
+        background: radial-gradient(1200px 600px at 10% 10%, #c7d2fe33, transparent),
+                    radial-gradient(1200px 600px at 90% 20%, #fbcfe833, transparent),
+                    radial-gradient(1200px 600px at 50% 90%, #99f6e433, transparent),
+                    linear-gradient(135deg, #0f172a, #1e293b);
+        min-height: 100vh;
+      }
+      .grid-overlay {
+        background-size: 32px 32px;
+        background-image:
+          linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+    </style>
+  </head>
+  <body class="text-slate-100">
+    <div id="root"></div>
+    <div class="fixed inset-0 pointer-events-none grid-overlay"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
